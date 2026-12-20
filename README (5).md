@@ -83,7 +83,7 @@ The same architecture redrawn for this build, with the LPC2129, MCP2551 and peri
 ### Traffic on the bus
 
 <div align="center">
-
+<img width="1200" height="650" alt="01_Traffic_on_the_Bus" src="https://github.com/user-attachments/assets/bd37bbe5-24ed-45a0-ae63-c3a3eb09dd2b" />
 </div>
 
 An interactive version with a car, an LCD and nine clickable scenarios is in [`demo/index.html`](demo/index.html). Enable GitHub Pages to open it as a live page.
@@ -91,7 +91,7 @@ An interactive version with a car, an LCD and nine clickable scenarios is in [`d
 ## Features
 
 <div align="center">
-<img src="assets/features.svg" alt="Six features: temperature, fuel, accident and movement, dashboard, node supervision and CAN arbitration" width="100%">
+<img width="1200" height="520" alt="02_Features" src="https://github.com/user-attachments/assets/3f837dc9-2d47-4c26-ac51-f61d34b27c50" />
 </div>
 
 - Engine temperature measurement with a DS18B20 (1-Wire, 10-bit, CRC checked)
@@ -118,7 +118,7 @@ An interactive version with a car, an LCD and nine clickable scenarios is in [`d
 ## Pin Connections
 
 <div align="center">
-<img src="assets/pin_map.svg" alt="Pin map for the three nodes: CAN, DS18B20, fuel gauge, MMA7660, LCD and LEDs" width="100%">
+<img width="1200" height="640" alt="03_Pin_Connections" src="https://github.com/user-attachments/assets/b497d687-d24d-4773-9aff-02a5db43a684" />
 </div>
 
 | Node | Signal | LPC2129 pin |
@@ -144,7 +144,7 @@ An interactive version with a car, an LCD and nine clickable scenarios is in [`d
 | `0x701` | Node 2 | Node 2 status | 2 | Status, rolling counter |
 
 <div align="center">
-<img src="assets/can_payload.svg" alt="Decoding frame 0x200: bytes 52 03 give 850, which is 85.0 degrees, and byte 2A gives 42 percent fuel" width="100%">
+<img width="1200" height="640" alt="04_Decoding_Frame_0x200" src="https://github.com/user-attachments/assets/b2d271f5-923a-4ff3-8671-2780d84b78e1" />
 </div>
 
 ### Why the accident frame always wins
@@ -152,7 +152,7 @@ An interactive version with a car, an LCD and nine clickable scenarios is in [`d
 When two nodes start sending at the same moment, CAN compares their IDs bit by bit. A `0` beats a `1`, so the lower ID goes through untouched and the other node retries afterwards.
 
 <div align="center">
-<img src="assets/arbitration.svg" alt="Animated bit-level arbitration between 0x200 and 0x080, where Node 1 loses at bit ID9" width="100%">
+<img width="1200" height="600" alt="05_Animated_Bit_Level_Arbitration" src="https://github.com/user-attachments/assets/06793659-c394-499f-9e80-573217d9de91" />
 </div>
 
 ## Data Flow
@@ -162,13 +162,13 @@ Each node connects to the bus through its own MCP2551 transceiver.
 ### An accident, step by step
 
 <div align="center">
-<img src="assets/accident_sequence.svg" alt="Animated sequence: the accelerometer feeds Node 2, which confirms the event and sends 0x080 to Node 3" width="100%">
+<img width="1200" height="660" alt="06_Animated_Accident_Sequence" src="https://github.com/user-attachments/assets/6570b19c-2362-46e4-a244-923dcbea9805" />
 </div>
 
 ### Node 1: engine monitoring
 
 <div align="center">
-<img src="assets/node1_flow.svg" alt="Animated flow of Node 1: read fuel and temperature, then send 0x200, 0x100, 0x110 and 0x700" width="100%">
+<img width="1200" height="580" alt="07_Node1_Flow" src="https://github.com/user-attachments/assets/693dfc08-26c9-4989-a7fc-1a004b1c4c84" />
 </div>
 
 If the temperature read fails, Node 1 sends nothing for that cycle.
@@ -176,11 +176,11 @@ If the temperature read fails, Node 1 sends nothing for that cycle.
 ### Node 2: accident detection
 
 <div align="center">
-<img src="assets/node2_flow.svg" alt="Animated flow of Node 2: read X Y Z, classify, confirm three times, send 0x080 and 0x701" width="100%">
+<img width="1200" height="620" alt="08_Node2_Flow" src="https://github.com/user-attachments/assets/647227c9-10fe-43b6-bbee-4af43c28eb8f" />
 </div>
 
 <div align="center">
-<img src="assets/node2_thresholds.svg" alt="Threshold bars showing when a reading counts as clear, movement or accident" width="100%">
+<img width="1200" height="540" alt="16_Reading_Thresholds" src="https://github.com/user-attachments/assets/38053888-2d7e-4781-95b5-8a2c73ce571a" />
 </div>
 
 | Result | Condition (raw counts) |
@@ -194,25 +194,25 @@ Adjusted Z is the raw Z value + 18, so it reads about 0 when the board is flat.
 ### Node 3: dashboard
 
 <div align="center">
-<img src="assets/node3_flow.svg" alt="Animated flow of Node 3: read all waiting CAN frames, check timeouts, refresh the LCD and LEDs every 200 ms" width="100%">
+<img width="1200" height="500" alt="09_Node3_Flow" src="https://github.com/user-attachments/assets/2cdcc3b4-82e4-4f05-aa1d-6393d42c28aa" />
 </div>
 
 LCD line 2 shows one message. The conditions are checked from the top and the first match wins:
 
 <div align="center">
-<img src="assets/priority_ladder.svg" alt="Priority ladder from accident alert down to the normal fuel percentage" width="100%">
+<img width="1120" height="620" alt="10_Priority_Ladder" src="https://github.com/user-attachments/assets/5a66d090-fef5-4dc3-ac43-6dcfaacb49c9" />
 </div>
 
 ### When a node goes quiet
 
 <div align="center">
-<img src="assets/supervision.svg" alt="Timeline: Node 2 stops sending status frames and Node 3 shows NODE 2 OFFLINE after 3 seconds" width="100%">
+<img width="1200" height="560" alt="11_Node_Supervision_Timeline" src="https://github.com/user-attachments/assets/52499a80-9eb2-47d3-ac5d-c97f6175d60e" />
 </div>
 
 ## Dashboard LEDs
 
 <div align="center">
-<img src="assets/dashboard_leds.svg" alt="Animated dashboard cycling through all nine LCD messages and LED patterns" width="100%">
+<img width="920" height="540" alt="12_Dashboard_Animated" src="https://github.com/user-attachments/assets/b68bcafa-d25f-48ed-b456-bc610d0897d4" />
 </div>
 
 | Pin | Function |
@@ -305,7 +305,7 @@ Intelligent-Engine-Monitoring-Accident-Detection-Using-Three-Node-CAN-Network/
 ## How to Run
 
 <div align="center">
-<img src="assets/build_flash_run.svg" alt="Six steps: Keil project, build, flash, wire, power Node 3, power Nodes 1 and 2" width="100%">
+<img width="1200" height="430" alt="13_Six_Steps_Build_Flash_Run" src="https://github.com/user-attachments/assets/473129d7-8280-489d-9d6c-928f31240a0c" />
 </div>
 
 ### 1. Requirements
@@ -368,7 +368,7 @@ Keep the header files in the same folder as the source files. The compiler picks
 ## Test Cases
 
 <div align="center">
-<img src="assets/test_cases.svg" alt="Nine test cases with the expected LCD text and LED for each" width="100%">
+<img width="1200" height="760" alt="14_Nine_Test_Cases" src="https://github.com/user-attachments/assets/7056fcf9-914c-4d99-b500-2f3f825622f5" />
 </div>
 
 | # | Condition | Expected result |
@@ -392,7 +392,7 @@ Keep the header files in the same folder as the source files. The compiler picks
 ## Future Scope
 
 <div align="center">
-<img src="assets/roadmap_four_node.svg" alt="Four-node layout with separate temperature, fuel and accelerometer nodes feeding one dashboard" width="100%">
+<img width="1200" height="420" alt="15_Four_Node_Layout" src="https://github.com/user-attachments/assets/09d5ad4d-bb71-47ee-84f9-2a36a9131664" />
 </div>
 
 - Split the sensors into separate nodes, giving **four nodes**: three sensing nodes and one receiving node.
