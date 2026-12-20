@@ -83,7 +83,7 @@ The same architecture redrawn for this build, with the LPC2129, MCP2551 and peri
 ### Traffic on the bus
 
 <div align="center">
-<img src="assets/block_diagram.svg" alt="Animated block diagram of CAN frames travelling from Node 1 and Node 2 to the Node 3 dashboard" width="100%">
+<img width="100%" alt="01_Traffic_on_the_Bus" src="readme_images/01_Traffic_on_the_Bus.svg" />
 </div>
 
 An interactive version with a car, an LCD and nine clickable scenarios is in [`demo/index.html`](demo/index.html). Enable GitHub Pages to open it as a live page.
