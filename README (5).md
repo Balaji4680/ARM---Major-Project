@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="Intelligent engine monitoring, accident detection and dashboard alerts on a three-node CAN network" width="100%">
+<img width="3200" height="1080" alt="00_Hero_Banner" src="https://github.com/user-attachments/assets/0ae32cbe-835c-40de-8de2-fbb826887362" />
+
 
 # Intelligent Engine Monitoring, Accident Detection and Dashboard Alert System
 
