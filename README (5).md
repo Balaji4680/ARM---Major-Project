@@ -83,7 +83,7 @@ The same architecture redrawn for this build, with the LPC2129, MCP2551 and peri
 ### Traffic on the bus
 
 <div align="center">
-  <img width="3200" height="1733" alt="01_Traffic_on_the_Bus" src="https://github.com/user-attachments/assets/PASTE-ID-HERE" />
+
 </div>
 
 An interactive version with a car, an LCD and nine clickable scenarios is in [`demo/index.html`](demo/index.html). Enable GitHub Pages to open it as a live page.
